@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Message 🤍</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: "Segoe UI", sans-serif;
+    color: white;
+
+    background:
+        radial-gradient(circle at 20% 20%, rgba(160,120,255,.18), transparent 30%),
+        radial-gradient(circle at 80% 80%, rgba(255,150,220,.15), transparent 30%),
+        linear-gradient(135deg,#080714,#17132b,#0b0918);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ================= STARS ================= */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    opacity: .7;
+    animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%,100% {
+        opacity: .2;
+        transform: scale(.7);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+/* ================= HOME ================= */
+
+.container {
+    text-align: center;
+    width: 90%;
+    max-width: 600px;
+    position: relative;
+    z-index: 2;
+}
+
+.small-text {
+    font-size: 13px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    opacity: .6;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(38px,8vw,65px);
+    font-weight: 500;
+    margin-bottom: 15px;
+    text-shadow: 0 0 30px rgba(210,190,255,.5);
+}
+
+.subtitle {
+    font-size: 17px;
+    opacity: .7;
+    margin-bottom: 45px;
+}
+
+/* ================= ENVELOPE ================= */
+
+.envelope-wrapper {
+    position: relative;
+    width: 200px;
+    height: 135px;
+    margin: auto auto 45px;
+    cursor: pointer;
+    animation: floating 4s ease-in-out infinite;
+    perspective: 800px;
+}
+
+.envelope {
+    position: absolute;
+    inset: 0;
+    background: #d9c8ff;
+    border-radius: 9px;
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,.45),
+        0 0 45px rgba(180,150,255,.25);
+
+    overflow: hidden;
+}
+
+/* envelope front */
+.envelope::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: 75%;
+
+    background: #c6b2f2;
+
+    clip-path: polygon(
+        0 0,
+        50% 60%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+}
+
+/* envelope flap */
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 70%;
+
+    background: #b9a4e8;
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 75%
+    );
+
+    transform-origin: top;
+    transition: transform 1s cubic-bezier(.2,.8,.2,1);
+
+    z-index: 4;
+}
+
+/* heart */
+.heart {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%,-50%);
+
+    font-size: 35px;
+    z-index: 5;
+
+    filter: drop-shadow(0 0 12px rgba(255,255,255,.6));
+
+    animation: heartbeat 1.8s infinite;
+}
+
+/* OPEN STATE */
+
+.envelope-wrapper.open {
+    animation: none;
+}
+
+.envelope-wrapper.open .flap {
+    transform: rotateX(180deg);
+}
+
+.envelope-wrapper.open .heart {
+    animation: disappear .5s forwards;
+}
+
+@keyframes disappear {
+    to {
+        opacity: 0;
+        transform: translate(-50%,-50%) scale(.5);
+    }
+}
+
+@keyframes floating {
+    0%,100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes heartbeat {
+    0%,100% {
+        transform: translate(-50%,-50%) scale(1);
+    }
+
+    50% {
+        transform: translate(-50%,-50%) scale(1.15);
+    }
+}
+
+/* ================= BUTTON ================= */
+
+button {
+    border: none;
+
+    padding: 14px 30px;
+
+    border-radius: 50px;
+
+    background: rgba(255,255,255,.1);
+
+    color: white;
+
+    font-size: 15px;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    border: 1px solid rgba(255,255,255,.2);
+
+    backdrop-filter: blur(10px);
+
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+
+    background: rgba(255,255,255,.18);
+
+    box-shadow:
+        0 10px 30px rgba(180,150,255,.25);
+}
+
+.hint {
+    margin-top: 15px;
+    font-size: 12px;
+    opacity: .4;
+}
+
+/* ================= LETTER SCREEN ================= */
+
+.letter-screen {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(8,7,20,.97);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: .9s;
+
+    z-index: 20;
+
+    padding: 20px;
+}
+
+.letter-screen.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.letter {
+    max-width: 600px;
+    width: 100%;
+
+    padding: 45px;
+
+    border-radius: 25px;
+
+    background: rgba(255,255,255,.06);
+
+    border: 1px solid rgba(255,255,255,.12);
+
+    backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 30px 90px rgba(0,0,0,.6),
+        0 0 50px rgba(170,140,255,.08);
+
+    transform: translateY(40px) scale(.9);
+
+    transition: 1s;
+}
+
+.letter-screen.show .letter {
+    transform: translateY(0) scale(1);
+}
+
+.letter h2 {
+    font-size: 28px;
+    font-weight: 400;
+    margin-bottom: 25px;
+}
+
+.message {
+    font-size: 16px;
+    line-height: 1.9;
+    opacity: .85;
+    min-height: 210px;
+}
+
+.cursor {
+    display: inline-block;
+    width: 2px;
+    height: 18px;
+    background: white;
+    margin-left: 3px;
+    animation: blink .8s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.close {
+    margin-top: 25px;
+    opacity: 0;
+
+    transition: opacity .5s;
+}
+
+.close.visible {
+    opacity: 1;
+}
+
+/* ================= SPARKLES ================= */
+
+.sparkle {
+    position: fixed;
+    pointer-events: none;
+    font-size: 18px;
+    animation: sparkleMove 1.5s forwards;
+    z-index: 50;
+}
+
+@keyframes sparkleMove {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-100px) scale(0);
+    }
+}
+
+@media(max-width:500px) {
+
+    .letter {
+        padding: 28px;
+    }
+
+    .message {
+        font-size: 15px;
+    }
+}
+
+/* ================= FINAL MESSAGE ================= */
+
+.final-message {
+    text-align: center;
+    animation: finalAppear 1.2s ease forwards;
+}
+
+.final-heart {
+    font-size: 55px;
+    margin-bottom: 20px;
+
+    animation: finalHeartbeat 2s ease-in-out infinite;
+
+    filter:
+        drop-shadow(0 0 15px rgba(255,255,255,.5));
+}
+
+.final-title {
+    font-size: 25px;
+    font-weight: 400;
+    margin-bottom: 25px;
+
+    text-shadow:
+        0 0 20px rgba(210,190,255,.4);
+}
+
+.final-text {
+    font-size: 16px;
+    line-height: 1.9;
+    opacity: .8;
+}
+
+@keyframes finalAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes finalHeartbeat {
+
+    0%,100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+
+/* ================= FLOATING FINAL HEARTS ================= */
+
+.final-floating {
+    position: fixed;
+    bottom: -20px;
+
+    font-size: 18px;
+
+    pointer-events: none;
+
+    z-index: 100;
+
+    animation:
+        floatFinal 5s linear forwards;
+}
+
+@keyframes floatFinal {
+
+    0% {
+        opacity: 0;
+        transform:
+            translateY(0)
+            rotate(0deg);
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+
+        transform:
+            translateY(-110vh)
+            rotate(180deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- HOME -->
+
+<div class="container">
+
+    <div class="small-text">
+        a little message
+    </div>
+
+    <h1>
+        I'm sorry... 🤍
+    </h1>
+
+    <div class="subtitle">
+        There's something I want you to know.
+    </div>
+
+    <div
+        class="envelope-wrapper"
+        id="envelope"
+        onclick="openLetter()"
+    >
+
+        <div class="envelope"></div>
+
+        <div class="flap"></div>
+
+        <div class="heart">
+            🤍
+        </div>
+
+    </div>
+
+    <button onclick="openLetter()">
+        Open this for me
+    </button>
+
+    <div class="hint">
+        tap the envelope ✦
+    </div>
+
+</div>
+
+
+<!-- LETTER -->
+
+<div
+    class="letter-screen"
+    id="letterScreen"
+>
+
+    <div class="letter">
+
+        <h2>
+            For you 🤍
+        </h2>
+
+        <div class="message" id="message"></div>
+
+<button
+    class="continue"
+    id="continueButton"
+    onclick="nextMessage()"
+>
+    Continue →
+</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* ================= CREATE STARS ================= */
+
+const stars = document.querySelector(".stars");
+
+for(let i = 0; i < 90; i++){
+
+    const star = document.createElement("div");
+
+    star.className = "star";
+
+    star.style.left =
+        Math.random() * 100 + "%";
+
+    star.style.top =
+        Math.random() * 100 + "%";
+
+    star.style.animationDelay =
+        Math.random() * 3 + "s";
+
+    stars.appendChild(star);
+}
+
+
+/* ================= MESSAGE ================= */
+
+const messages = [
+
+`I'm sorry for suddenly going quiet. 🤍
+
+I know I haven't talked to you since last night, and I didn't realize how much it might make you worry until I saw all your messages.`,
+
+`May personal lang talaga akong pinagdadaanan, and I needed some time to myself.
+
+Hindi ko naman gustong iwasan ka, and I definitely didn't mean to leave you wondering kung okay lang ba ako.`,
+
+`Honestly, seeing your messages made me feel a little guilty—not because you did anything wrong, but because I realized na you were genuinely worried about me.
+
+I'm sorry for making you worry. 🤍`,
+
+`And thank you...
+
+for checking on me, for looking for me, and for caring enough to ask if I'm okay.
+
+I may not always know how to say it, but I really appreciate having someone like you who cares.
+
+I'm okay now. And I'm here.
+
+Thank you for waiting. 🤍`
+
+];
+
+let currentMessage = 0;
+
+/* ================= OPEN LETTER ================= */
+
+let opened = false;
+
+function openLetter(){
+
+    if(opened) return;
+
+    opened = true;
+const music = new Audio("seasons_music.mp3");
+
+music.loop = true;
+music.volume = 0.35;
+
+music.play();
+
+    const envelope =
+        document.getElementById("envelope");
+
+    const screen =
+        document.getElementById("letterScreen");
+
+    envelope.classList.add("open");
+
+    createSparkles();
+
+    setTimeout(() => {
+
+        screen.classList.add("show");
+
+        typeMessage();
+
+    }, 1000);
+}
+
+function nextMessage(){
+
+    currentMessage++;
+
+    if(currentMessage < messages.length){
+
+        typeMessage();
+
+    } else {
+
+    showFinalMessage();
+
+}    
+}
+
+
+/* ================= TYPEWRITER ================= */
+
+function typeMessage(){
+
+    const message =
+        document.getElementById("message");
+
+    const continueButton =
+        document.getElementById("continueButton");
+
+    message.innerHTML = "";
+
+    continueButton.style.display = "none";
+
+    let index = 0;
+
+    const text = messages[currentMessage];
+
+    const interval = setInterval(() => {
+
+        if(index < text.length){
+
+            message.innerHTML += text[index];
+
+            index++;
+
+        } else {
+
+            clearInterval(interval);
+
+            setTimeout(() => {
+
+                continueButton.style.display = "inline-block";
+
+            }, 500);
+        }
+
+    }, 28);
+}
+
+/* ================= CLOSE ================= */
+
+function closeLetter(){
+
+    document
+        .getElementById("letterScreen")
+        .classList.remove("show");
+
+}
+
+
+/* ================= SPARKLES ================= */
+
+function createSparkles(){
+
+    const symbols =
+        ["✦","✧","⋆","♡","✨"];
+
+    for(let i = 0; i < 18; i++){
+
+        const sparkle =
+            document.createElement("div");
+
+        sparkle.className =
+            "sparkle";
+
+        sparkle.innerText =
+            symbols[
+                Math.floor(
+                    Math.random() * symbols.length
+                )
+            ];
+
+        sparkle.style.left =
+            35 + Math.random() * 30 + "%";
+
+        sparkle.style.top =
+            40 + Math.random() * 20 + "%";
+
+        sparkle.style.animationDelay =
+            Math.random() * .5 + "s";
+
+        document.body.appendChild(sparkle);
+
+        setTimeout(() => {
+            sparkle.remove();
+        },1800);
+    }
+}
+
+function showFinalMessage(){
+
+    const message =
+        document.getElementById("message");
+
+    const button =
+        document.getElementById("continueButton");
+
+    message.style.opacity = "0";
+
+    button.style.opacity = "0";
+
+    setTimeout(() => {
+
+        message.innerHTML = `
+            <div class="final-message">
+
+                <div class="final-heart">
+                    🤍
+                </div>
+
+                <div class="final-title">
+                    That's all I wanted to say.
+                </div>
+
+                <div class="final-text">
+                    I hope you know that even when I go quiet
+                    sometimes, it doesn't mean I don't care.
+
+                    <br><br>
+
+                    I'm okay now.
+
+                    <br><br>
+
+                    And I'm here. 🤍
+                </div>
+
+            </div>
+        `;
+
+        message.style.opacity = "1";
+
+        createFinalHearts();
+
+    }, 700);
+}
+
+
+function createFinalHearts(){
+
+    const hearts = ["🤍", "♡", "✦", "✨"];
+
+    for(let i = 0; i < 25; i++){
+
+        const heart =
+            document.createElement("div");
+
+        heart.className = "final-floating";
+
+        heart.innerText =
+            hearts[
+                Math.floor(
+                    Math.random() * hearts.length
+                )
+            ];
+
+        heart.style.left =
+            Math.random() * 100 + "%";
+
+        heart.style.bottom = "-20px";
+
+        heart.style.animationDelay =
+            Math.random() * 2 + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }
+}
+</script>
+</body>
+</html>
